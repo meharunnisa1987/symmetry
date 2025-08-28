@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rotational Symmetry Quiz</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', sans-serif;
+      text-align: center;
+      background: linear-gradient(to right, #f7cac9, #92a8d1);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #ff6f61;
+      color: white;
+      padding: 15px;
+      font-size: 24px;
+    }
+    #quiz-box {
+      margin: 30px auto;
+      padding: 20px;
+      width: 80%;
+      max-width: 600px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      position: relative;
+    }
+    #question {
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+    .option-btn {
+      display: block;
+      margin: 10px auto;
+      padding: 12px 20px;
+      font-size: 18px;
+      background-color: #ff6f61;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .option-btn:hover {
+      background-color: #e85a50;
+    }
+    #feedback {
+      font-size: 18px;
+      margin-top: 15px;
+      min-height: 40px;
+    }
+    #razi-img {
+      width: 120px;
+      margin-top: 15px;
+    }
+    .badge {
+      width: 150px;
+      animation: pop 1s ease-out;
+    }
+    @keyframes pop {
+      0% {transform: scale(0);}
+      100% {transform: scale(1);}
+    }
+  </style>
+</head>
+<body>
+  <header>Rotational Symmetry Quiz</header>
+
+  <div id="quiz-box">
+    <img id="razi-img" src="razi-happy.png" alt="Razi">
+    <h2 id="question">Loading...</h2>
+    <div id="options"></div>
+    <p id="feedback"></p>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "What is the order of rotational symmetry of a square?",
+        options: ["2", "4", "6"],
+        answer: "4"
+      },
+      {
+        question: "Which shape does NOT have rotational symmetry?",
+        options: ["Circle", "Square", "Scalene Triangle"],
+        answer: "Scalene Triangle"
+      },
+      {
+        question: "At what angle does a regular hexagon look the same?",
+        options: ["60°", "90°", "120°"],
+        answer: "60°"
+      },
+      {
+        question: "A ceiling fan has 3 blades. How many times does it look the same in one full rotation?",
+        options: ["1", "2", "3"],
+        answer: "3"
+      },
+      {
+        question: "The steering wheel of a car looks the same multiple times when you rotate it. What type of symmetry does it show?",
+        options: ["Rotational", "Reflectional", "Both"],
+        answer: "Rotational"
+      },
+      {
+        question: "A pizza is cut into 8 equal slices. How many orders of rotational symmetry does it have?",
+        options: ["4", "8", "16"],
+        answer: "8"
+      },
+      {
+        question: "A clock shows 12 numbers around it. What is its order of rotational symmetry?",
+        options: ["6", "12", "24"],
+        answer: "12"
+      },
+      {
+        question: "A starfish has 5 arms. What is its order of rotational symmetry?",
+        options: ["4", "5", "10"],
+        answer: "5"
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    function loadQuestion() {
+      if (currentQuestion >= questions.length) {
+        endQuiz();
+        return;
+      }
+
+      document.getElementById("question").innerText = questions[currentQuestion].question;
+      let optionsHTML = "";
+      questions[currentQuestion].options.forEach(opt => {
+        optionsHTML += `<button class="option-btn" onclick="checkAnswer('${opt}')">${opt}</button>`;
+      });
+      document.getElementById("options").innerHTML = optionsHTML;
+      document.getElementById("feedback").innerText = "";
+    }
+
+    function checkAnswer(selected) {
+      const correct = questions[currentQuestion].answer;
+      if (selected === correct) {
+        score++;
+        document.getElementById("feedback").innerText = "Razi: Awesome! You got it right! 🌟";
+        document.getElementById("razi-img").src = "razi-happy.png";
+      } else {
+        document.getElementById("feedback").innerText = `Dayan: Oops! The answer is ${correct}.`;
+        document.getElementById("razi-img").src = "razi-sad.png";
+      }
+
+      currentQuestion++;
+      setTimeout(loadQuestion, 1500);
+    }
+
+    function endQuiz() {
+      document.getElementById("quiz-box").innerHTML = `
+        <h2>Quiz Completed!</h2>
+        <p>You scored ${score} out of ${questions.length}.</p>
+        <img src="razi-badge.png" alt="Badge" class="badge">
+        <p>Razi: Congratulations! You earned the <strong>Rotational Symmetry Star Badge!</strong> 🎖️</p>
+        <button onclick="window.location.href='playground.html'" class="option-btn">Go to Playground</button>
+      `;
+    }
+
+    window.onload = loadQuestion;
+  </script>
+</body>
+</html>

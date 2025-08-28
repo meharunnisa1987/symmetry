@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn Rotational Symmetry</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', sans-serif;
+      background: linear-gradient(to bottom right, #fceabb, #f8b500);
+      text-align: center;
+    }
+    header {
+      background: #ff6f61;
+      color: white;
+      padding: 20px;
+      font-size: 2.5em;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+    nav {
+      background: #e63946;
+      padding: 15px;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-size: 1.2em;
+    }
+    nav a:hover {
+      text-decoration: underline;
+      color: #ffd60a;
+    }
+    .content {
+      padding: 30px;
+      position: relative;
+      min-height: 600px;
+    }
+    .character-left, .character-right {
+      position: absolute;
+      top: 80px;
+      width: 140px;
+    }
+    .character-left {
+      left: 10px;
+    }
+    .character-right {
+      right: 100px;
+    }
+    .character img {
+      width: 120px;
+      border-radius: 50%;
+    }
+    .speech {
+      background: white;
+      border: 2px solid #333;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.9em;
+      width: 160px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+    .speech-left {
+      margin-left: 130px;
+      text-align: left;
+    }
+    .speech-right {
+      margin-right: 130px;
+      text-align: right;
+    }
+    .center-shape-section {
+      margin-top: 50px;
+    }
+    .shape {
+      margin: 20px auto;
+      transition: transform 0.5s ease;
+    }
+    #triangle {
+      width: 0;
+      height: 0;
+      border-left: 80px solid transparent;
+      border-right: 80px solid transparent;
+      border-bottom: 138px solid #ffb703;
+    }
+    #square {
+      width: 150px;
+      height: 150px;
+      background: #219ebc;
+      margin-top: 20px;
+    }
+    #circle {
+      width: 150px;
+      height: 150px;
+      background: #8ecae6;
+      border-radius: 50%;
+      margin-top: 20px;
+    }
+    #rectangle {
+      width: 200px;
+      height: 100px;
+      background: #ff6f61;
+      margin-top: 20px;
+    }
+
+
+ #star {
+      position: relative;
+      display: block;
+      color: #f77f00;
+      width: 0px;
+      height: 0px;
+      border-right: 100px solid transparent;
+      border-bottom: 70px solid #f77f00;
+      border-left: 100px solid transparent;
+      transform: rotate(35deg);
+      margin: 60px auto;
+    }
+    #star:before {
+      border-bottom: 80px solid #f77f00;
+      border-left: 30px solid transparent;
+      border-right: 30px solid transparent;
+      position: absolute;
+      height: 0;
+      width: 0;
+      top: -45px;
+      left: -65px;
+      display: block;
+      content: '';
+      transform: rotate(-35deg);
+    }
+    #star:after {
+      position: absolute;
+      display: block;
+      color: #f77f00;
+      top: 3px;
+      left: -105px;
+      width: 0px;
+      height: 0px;
+      border-right: 100px solid transparent;
+      border-bottom: 70px solid #f77f00;
+      border-left: 100px solid transparent;
+      transform: rotate(-70deg);
+      content: '';
+    }
+    input[type=range] {
+      width: 250px;
+      margin: 10px;
+    }
+    .angle-display {
+      font-size: 1.2em;
+      margin: 5px;
+    }
+    .fun-fact {
+      background: #fff3b0;
+      padding: 15px;
+      margin: 20px auto;
+      width: 70%;
+      font-size: 1.2em;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    footer {
+      background: #ff6f61;
+      color: white;
+      padding: 10px;
+      font-size: 0.9em;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <header>Learn Rotational Symmetry</header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="learn.html">Learn</a>
+    <a href="playground.html">Playground</a>
+    <a href="quiz.html">Quiz</a>
+  </nav>
+
+  <div class="content">
+    <!-- Razi on Left -->
+    <div class="character-left character">
+      <div class="speech speech-left">Hi! I'm <b>Razi</b>. Watch how each shape spins!</div>
+      <img src="razi.png" alt="Razi">
+    </div>
+
+    <!-- Dayan on Right -->
+    <div class="character-right character">
+      <div class="speech speech-right">I'm <b>Dayan</b>. Some shapes match many times in a full turn!</div>
+      <img src="https://cdn-icons-png.flaticon.com/512/4140/4140037.png" alt="Dayan">
+    </div>
+
+    <!-- Shapes in Center -->
+    <div class="center-shape-section">
+      <h2>Try Rotating Each Shape!</h2>
+
+      <div id="triangle" class="shape"></div>
+      <input type="range" min="0" max="360" value="0" id="triangle-slider" oninput="rotateShape('triangle', this.value)">
+      <div class="angle-display">Triangle Angle: <span id="triangle-angle">0°</span></div>
+      <div class="fun-fact">🔺 A triangle matches at 120°, 240°, and 360°!</div>
+
+      <div id="square" class="shape"></div>
+      <input type="range" min="0" max="360" value="0" id="square-slider" oninput="rotateShape('square', this.value)">
+      <div class="angle-display">Square Angle: <span id="square-angle">0°</span></div>
+      <div class="fun-fact">⬛ A square matches at 90°, 180°, 270°, and 360°!</div>
+
+      <div id="circle" class="shape"></div>
+      <input type="range" min="0" max="360" value="0" id="circle-slider" oninput="rotateShape('circle', this.value)">
+      <div class="angle-display">Circle Angle: <span id="circle-angle">0°</span></div>
+      <div class="fun-fact">⚪ A circle looks the same at ANY angle!</div>
+
+      <div id="rectangle" class="shape"></div>
+      <input type="range" min="0" max="360" value="0" id="rectangle-slider" oninput="rotateShape('rectangle', this.value)">
+      <div class="angle-display">Rectangle Angle: <span id="rectangle-angle">0°</span></div>
+      <div class="fun-fact">▭ A rectangle matches at 180° and 360°!</div>
+
+
+
+      <!-- ⭐ Star shape -->
+      <div id="star" class="shape"></div>
+      <input type="range" min="0" max="360" value="0" id="star-slider" oninput="rotateShape('star', this.value)">
+      <div class="angle-display">Star Angle: <span id="star-angle">0°</span></div>
+      <div class="fun-fact">⭐ A 5-point star matches at 72°, 144°, 216°, 288°, and 360°!</div>
+
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Rotational Symmetry Explorer - Guided by Razi & Dayan
+  </footer>
+
+  <script>
+    function rotateShape(id, value) {
+      document.getElementById(id).style.transform = `rotate(${value}deg)`;
+      document.getElementById(id + '-angle').innerText = `${value}°`;
+    }
+  </script>
+</body>
+</html>
